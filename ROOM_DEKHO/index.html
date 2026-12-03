@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Dekho — Find a place that feels like home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">R</span><span>room<span class="brand-accent">dekho</span></span></a>
+  <nav class="desktop-nav"><a class="active" href="#explore">Explore stays</a><a href="#how">How it works</a><a href="#why">Why Room Dekho</a></nav>
+  <div class="header-actions"><button class="icon-btn" id="savedNav" aria-label="Saved rooms">♡ <span class="saved-count">0</span></button><button class="btn btn-dark" id="listProperty">List your property</button><button class="menu-btn" id="menuBtn">☰</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow"><span class="pulse"></span> YOUR NEXT CHAPTER STARTS HERE</span>
+    <h1>Find a room.<br><em>Find your place.</em></h1>
+    <p>Thoughtfully picked rooms, verified details, and a smoother way to find a place you’ll love coming back to.</p>
+    <div class="search-panel">
+      <label class="search-field"><span>⌖</span><span><small>WHERE</small><input id="locationSearch" placeholder="City, area or landmark" value="Delhi"></span></label>
+      <label class="search-field"><span>▦</span><span><small>CHECK-IN</small><input id="checkIn" type="date"></span></label>
+      <label class="search-field"><span>▦</span><span><small>CHECK-OUT</small><input id="checkOut" type="date"></span></label>
+      <label class="search-field"><span>♙</span><span><small>ROOM TYPE</small><select id="heroType"><option value="">Any room</option><option>Private room</option><option>Shared room</option><option>Studio</option><option>1 BHK</option></select></span></label>
+      <button class="btn btn-primary search-btn" id="searchBtn">Search rooms <span>→</span></button>
+    </div>
+    <div class="hero-trust"><div class="avatar-stack"><b>A</b><b>R</b><b>S</b><b>+</b></div><span><strong>2,400+</strong> people found their space</span><span class="trust-divider">✦</span><span>★ 4.8/5 guest experience</span></div>
+  </div>
+  <div class="hero-art"><div class="hero-photo"></div><div class="floating-note"><span class="note-icon">✦</span><div><strong>Spaces worth staying for</strong><small>Handpicked homes, real details</small></div></div><div class="photo-tag">A little more room to live.</div></div>
+</section>
+<section class="benefit-strip" id="why"><div><span>✓</span><p><b>Verified listings</b><small>Details you can trust</small></p></div><div><span>⌂</span><p><b>Rooms for every budget</b><small>From shared to private</small></p></div><div><span>♡</span><p><b>Save your favourites</b><small>Shortlist with ease</small></p></div><div><span>↗</span><p><b>Simple booking</b><small>Clear price breakdown</small></p></div></section>
+<section class="explore section-wrap" id="explore">
+  <div class="section-heading"><div><span class="eyebrow">EXPLORE PLACES</span><h2>Rooms that feel <em>right.</em></h2><p>Find a space that fits your routine, your plans, and your budget.</p></div><a class="text-link" href="#allRooms">View all rooms <span>→</span></a></div>
+  <div class="category-row" id="categories"><button class="category active" data-category="">All stays</button><button class="category" data-category="Private room">Private rooms</button><button class="category" data-category="Shared room">Shared rooms</button><button class="category" data-category="Studio">Studios</button><button class="category" data-category="1 BHK">1 BHK</button></div>
+  <div class="filter-layout">
+    <aside class="filters">
+      <div class="filter-title"><b>Filters</b><button id="clearFilters">Clear all</button></div>
+      <div class="filter-group"><h4>Monthly budget</h4><div class="range-label"><span>₹<span id="minPriceLabel">3,000</span></span><span>₹<span id="maxPriceLabel">40,000</span></span></div><input type="range" id="maxPrice" min="5000" max="60000" step="1000" value="40000"><small>Maximum monthly rent</small></div>
+      <div class="filter-group"><h4>Room preferences</h4><label class="check"><input type="checkbox" value="Furnished" class="amenity"> Furnished</label><label class="check"><input type="checkbox" value="Wi-Fi" class="amenity"> Wi-Fi</label><label class="check"><input type="checkbox" value="AC" class="amenity"> Air conditioning</label><label class="check"><input type="checkbox" value="Attached bathroom" class="amenity"> Attached bathroom</label></div>
+      <div class="filter-group"><h4>Gender preference</h4><select id="genderFilter" class="filter-select"><option value="">No preference</option><option>Any</option><option>Female</option><option>Male</option></select></div>
+      <div class="filter-tip"><span>✦</span><b>Room Dekho tip</b><p>Always confirm the property and agreement details before moving in.</p></div>
+    </aside>
+    <div class="room-area" id="allRooms">
+      <div class="results-bar"><div><b id="resultCount">6 rooms</b><span> found for you</span></div><select id="sortBy" class="sort-select"><option value="recommended">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select></div>
+      <div class="room-grid" id="roomGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>⌂</div><h3>No rooms found</h3><p>Try changing your filters or search another location.</p><button class="btn btn-primary" id="emptyReset">Reset filters</button></div>
+    </div>
+  </div>
+</section>
+<section class="how-section" id="how"><div class="section-wrap"><div class="section-heading"><div><span class="eyebrow">MADE SIMPLE</span><h2>Your room, in <em>three steps.</em></h2><p>Less searching. More settling in.</p></div></div><div class="steps"><article><span>01</span><div class="step-icon">⌕</div><h3>Discover</h3><p>Browse rooms, compare amenities, and find the right neighbourhood for your everyday life.</p></article><article><span>02</span><div class="step-icon">♡</div><h3>Shortlist & choose</h3><p>Save your favourites, check the details, and pick a room that feels like you.</p></article><article><span>03</span><div class="step-icon">⌂</div><h3>Book your stay</h3><p>Enter your details, review the rent breakdown, and complete your demo booking.</p></article></div></div></section>
+<section class="cta-section"><div><span class="eyebrow">HAVE A ROOM TO RENT?</span><h2>Good spaces deserve<br>great people.</h2><p>Share your property with people looking for a place to call home.</p><button class="btn btn-light" id="listProperty2">List your property <span>→</span></button></div><div class="cta-shape">⌂</div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">R</span><span>room<span class="brand-accent">dekho</span></span></a><p>Find a place. Make it yours.</p><div><a href="#explore">Explore</a><a href="#how">How it works</a><a href="mailto:hello@roomdekho.example">Contact</a></div><small>© 2026 Room Dekho. Frontend demo experience.</small></footer>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop hidden" id="roomModal"><div class="modal"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<div class="modal-backdrop hidden" id="listModal"><div class="modal small-modal"><button class="modal-close" id="closeList">×</button><span class="eyebrow">PROPERTY PARTNERS</span><h2>List your space</h2><p class="muted">This frontend demo doesn't publish listings yet. Leave a few details to preview the enquiry.</p><form id="listForm"><input required placeholder="Your name"><input required type="tel" placeholder="Phone number"><input required placeholder="Property location"><select required><option value="">Property type</option><option>Private room</option><option>Shared room</option><option>Studio</option><option>1 BHK</option></select><button class="btn btn-primary full-btn">Submit enquiry</button></form></div></div>
+<script src="script.js"></script>
+</body></html>
